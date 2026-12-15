@@ -43,6 +43,27 @@ Copy `.env.example` to `.env.local`.
 | `NEXT_PUBLIC_SITE_URL` | Share links and emails | On Vercel, the production address |
 | `AI_INTAKE` | Set to `off` to switch the AI off | On |
 
+## Free services, and the paid options
+
+This is a student project, so it is set up to run on free tiers only. Nothing in it needs a paid plan. If it had to handle real traffic, these are the upgrades:
+
+| Part | Free option used here | Paid options | Code change to upgrade |
+|---|---|---|---|
+| Reading descriptions (AI) | Gemini 3.5 Flash-Lite, free tier | The same model on Google's paid tier, at $0.30 in / $2.50 out per 1M tokens | None, only billing on the Google project |
+| | | GPT-6 Luna or Claude Haiku 5.5, both at $0.10 in / $0.50 out | A new API call in `src/lib/server/intake.ts` |
+| Database | Neon free plan | A paid Neon plan, Supabase or any hosted Postgres | None, only `DATABASE_URL` |
+| Email | Resend free plan | A paid Resend plan | None |
+| | | Postmark or Amazon SES | A new API call in `src/lib/server/email.ts` |
+| Hosting | Vercel Hobby | Vercel Pro, or any host that runs Next.js | None on Vercel |
+
+What the free tiers mean in practice:
+
+- **Limits are lower.** If Gemini's free limit runs out, the visitor gets a message and the manual form, and the report works as usual.
+- **Privacy is weaker.** Google can use text sent on the Gemini free tier to improve its products. The page asks people to leave out anything confidential. A real launch should use the paid tier.
+- **The daily spend cap still applies.** It counts each call at the paid price, so turning on billing can't lead to a surprise.
+
+Prices were checked on 2026-12-15 and are listed in [PRICING_SOURCES.md](PRICING_SOURCES.md).
+
 ## Deploy
 
 1. Create a Neon database and copy its pooled connection string.
