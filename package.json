@@ -1,0 +1,38 @@
+{
+  "name": "overspec",
+  "version": "1.0.0",
+  "dependencies": {
+    "next": "^16.5.1",
+    "postgres": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "db:setup": "tsx scripts/db-setup.ts",
+    "docs:gen": "tsx scripts/generate-docs.ts",
+    "intake:try": "tsx --conditions=react-server scripts/try-intake.ts",
+    "check:submission": "tsx scripts/check-submission.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
