@@ -9,12 +9,12 @@ TODO: write each entry on the day itself, then delete this line.
 **Stuck on:** Google's current pricing page wouldn't open, so the Gemini 4 Carbon and Neon prices come from sites quoting it and are marked that way in PRICING_SOURCES.md. The intake has only been tested with prepared answers, not with the real Gemini API.
 **Tomorrow:** Deploy with a database and API keys, run the intake against the real model, fix what breaks, and ask people who pay for LLM APIs for a 10-minute conversation.
 
-## Day 2 — YYYY-MM-DD
-**Hours worked:** TODO
-**Shipped today:** TODO
-**Learned:** TODO
-**Stuck on:** TODO
-**Tomorrow:** TODO
+## Day 2 — 2026-12-16
+**Hours worked:** 1
+**Shipped today:** Deployed to Vercel, connected Neon and added the Gemini key. Share links, link previews and the AI intake now work on the live site. Tables are created automatically on each deploy (written with Claude). Added the live link to the README.
+**Learned:** New environment variables on Vercel do nothing until the next deploy. I also talked to one developer who uses Gemini's free tier and GPT-6 Luna in his projects because they are free or cheap, so for someone like him the right answer may be "you're already lean".
+**Stuck on:** The database connection. Neon's settings were in Vercel, but reports still failed to save: the site hadn't been redeployed and the tables didn't exist yet. Both are fixed.
+**Tomorrow:** Test the intake with harder descriptions. Gemini set "prompt that repeats" to 60% without marking it as a guess, so percentages need the same check as volumes. Finish the notes from the first conversation and arrange the next two.
 
 ## Day 3 — YYYY-MM-DD
 **Hours worked:** TODO
