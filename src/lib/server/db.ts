@@ -28,7 +28,8 @@ const globalForDb = globalThis as unknown as { overspecDb?: Promise<Db> };
 
 export function getDb(): Promise<Db> {
   if (!globalForDb.overspecDb) {
-    const url = process.env.DATABASE_URL;
+    // Vercel's Neon integration sets both names. Other hosts usually set only the first.
+    const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
     if (url) globalForDb.overspecDb = connectPostgres(url);
     else if (process.env.NODE_ENV !== "production" || process.env.LOCAL_DB === "1") globalForDb.overspecDb = connectLocal();
     else return Promise.reject(new Error("DATABASE_URL is not set"));

@@ -35,11 +35,11 @@ Copy `.env.example` to `.env.local`.
 
 | Name | Needed for | If it's missing |
 |---|---|---|
-| `DATABASE_URL` | Saving reports and leads (any Postgres, such as Neon) | Locally, a temporary database. In production, reports show without a link and the AI stays off. |
+| `DATABASE_URL` (or `POSTGRES_URL`) | Saving reports and leads (any Postgres, such as Neon) | Locally, a temporary database. In production, reports show without a link and the AI stays off. |
 | `GEMINI_API_KEY` | Reading plain-English descriptions | Manual form only |
 | `LLM_DAILY_CAP_USD` | Daily limit on AI spend, 2 by default | Values above 5 are treated as 5 |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Sending the report by email | Leads are saved, no email is sent, and the page says so |
-| `IP_HASH_SALT` | Hashing IP addresses for rate limits | Hashes use a known default, so set this in production |
+| `IP_HASH_SALT` | Hashing IP addresses for rate limits | The database address is used as the salt |
 | `NEXT_PUBLIC_SITE_URL` | Share links and emails | On Vercel, the production address |
 | `AI_INTAKE` | Set to `off` to switch the AI off | On |
 
@@ -66,10 +66,11 @@ Prices were checked on 2026-12-15 and are listed in [PRICING_SOURCES.md](PRICING
 
 ## Deploy
 
-1. Create a Neon database and copy its pooled connection string.
-2. Create the tables: `DATABASE_URL="..." npm run db:setup`
-3. Import the repo in Vercel and add the variables above.
-4. Deploy, then open a report link in a private window to check that it loads.
+1. Import the repo in Vercel.
+2. Add Neon from the project's Storage tab, which sets `DATABASE_URL`. On another host, set it yourself.
+3. Add `GEMINI_API_KEY` and any other variables from the table above.
+4. Redeploy. The tables are created before each build, and existing ones are left alone.
+5. Open a report link in a private window to check that it loads.
 
 ## Decisions
 

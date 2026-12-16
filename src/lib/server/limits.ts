@@ -18,7 +18,9 @@ export const RATE_RULES = {
 /** We never store raw IP addresses, only a salted hash. */
 export function clientKey(headers: Headers): string {
   const ip = headers.get("x-real-ip") ?? headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
-  return createHash("sha256").update(`${process.env.IP_HASH_SALT ?? "local"}:${ip}`).digest("hex").slice(0, 24);
+  // The database address is already secret, so it stands in when no salt has been set.
+  const salt = process.env.IP_HASH_SALT || process.env.DATABASE_URL || process.env.POSTGRES_URL || "local";
+  return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 24);
 }
 
 /** Fixed-window counter. One atomic statement, so parallel requests can't slip past. */
