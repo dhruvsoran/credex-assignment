@@ -52,7 +52,7 @@ export function LeverChart({ result }: { result: ReportResult }) {
       {naiveTotal > result.monthlySavings * 1.02 && (
         <p className="muted" style={{ marginTop: "1.2rem", maxWidth: "44rem" }}>
           Added up separately, these four would claim {usd(naiveTotal)} a month. They overlap: once you move to a cheaper
-          model, caching has less left to save. So we apply them in this order, each on the bill the last one left.
+          model, the others have less left to save. So we apply them in this order, each on the bill the last one left.
         </p>
       )}
       {result.levers.downgrade > 0 && result.savingsWithoutSwitching >= 5 && (
