@@ -16,12 +16,12 @@ TODO: write each entry on the day itself, then delete this line.
 **Stuck on:** The database connection. Neon's settings were in Vercel, but reports still failed to save: the site hadn't been redeployed and the tables didn't exist yet. Both are fixed.
 **Tomorrow:** Test the intake with harder descriptions. Gemini set "prompt that repeats" to 60% without marking it as a guess, so percentages need the same check as volumes. Finish the notes from the first conversation and arrange the next two.
 
-## Day 3 — YYYY-MM-DD
-**Hours worked:** TODO
-**Shipped today:** TODO
-**Learned:** TODO
-**Stuck on:** TODO
-**Tomorrow:** TODO
+## Day 3 — 2026-12-17
+**Hours worked:** 0.5
+**Shipped today:** Ran seven descriptions through the real Gemini model on the live site, with Claude. Four came back right. The others showed four bugs, now fixed with tests: a batch discount nobody had mentioned, plain "Claude" read as the most expensive Claude model, a month counted as four weeks, and a 60% guess that wasn't marked. I also fixed a sentence in the report that blamed caching when caching didn't apply.
+**Learned:** The model fills gaps with confident numbers, and some of them would have created savings that don't exist. Asking it to list its guesses isn't enough, so the code has to check them too. I also talked to a startup co-founder who uses different LLMs for different jobs, open-source models included. He tried the live site and liked it.
+**Stuck on:** The conversation notes. I have the gist of what the co-founder said, but not his exact words or which parts of the tool he doubted.
+**Tomorrow:** Get direct quotes from him, hold the next conversation, check every price against its official page, and set up email.
 
 ## Day 4 — YYYY-MM-DD
 **Hours worked:** TODO
