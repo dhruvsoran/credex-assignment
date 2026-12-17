@@ -54,6 +54,34 @@ describe("parseIntake", () => {
   });
 });
 
+describe("guesses found in live testing on 17 December", () => {
+  const review = { ...bot, label: "Code review", modelId: "claude-sonnet-5.5", requestsPerMonth: 9000, taskType: "code", repeatedPrefixPct: 0, inferred: [] };
+  const inferredFor = (line: object, text: string) => parseIntake(raw({ ...review, ...line }), text)?.[0].inferred;
+
+  it("marks work as able to wait only when the person said so", () => {
+    const text = "Claude for code review, roughly 300 PRs a day";
+    expect(inferredFor({ deferrablePct: 100 }, text)).toContain("deferrablePct");
+    expect(inferredFor({ deferrablePct: 100 }, `${text}, results needed next morning`)).not.toContain("deferrablePct");
+    expect(inferredFor({ deferrablePct: 40 }, `${text}, 40% can run later`)).not.toContain("deferrablePct");
+  });
+
+  it("marks a repeated share that came from a hint, not a number", () => {
+    expect(inferredFor({ repeatedPrefixPct: 60 }, "Claude with a long system prompt")).toContain("repeatedPrefixPct");
+    expect(inferredFor({ repeatedPrefixPct: 60 }, "Claude, 60% of the prompt repeats")).not.toContain("repeatedPrefixPct");
+    expect(inferredFor({ repeatedPrefixPct: 6 }, "Claude, 66% of the prompt repeats")).toContain("repeatedPrefixPct");
+  });
+
+  it("recognises a model by its own name, not by its maker or version", () => {
+    expect(inferredFor({}, "Sonnet, 300 PRs a day")).not.toContain("modelId");
+    expect(inferredFor({}, "Claude, 300 PRs a day")).toContain("modelId");
+    expect(inferredFor({}, "Something that costs 5.5 dollars")).toContain("modelId");
+  });
+
+  it("accepts a weekly volume turned into a month", () => {
+    expect(inferredFor({ requestsPerMonth: 5196 }, "Sonnet, 1200 calls a week")).not.toContain("requestsPerMonth");
+  });
+});
+
 describe("numbersIn", () => {
   it("reads the ways people write volumes", () => {
     expect(numbersIn("40k chats, 1.5 million rows, 200,000 tickets")).toEqual([40_000, 1_500_000, 200_000]);

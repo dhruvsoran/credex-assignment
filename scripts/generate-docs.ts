@@ -105,7 +105,14 @@ ${sections.join("\n\n")}
 /** Hand-written: what testing against the live model showed. */
 const PROMPT_HISTORY = `## What we tried that didn't work
 
-TODO: run \`npm run intake:try\` with a real key, then record here the inputs that went wrong, what came back, and the prompt line that fixed each one. Edit this text in \`scripts/generate-docs.ts\`, then run \`npm run docs:gen\`.
+The first prompt was written without a key. On 16 and 17 December 2026 we ran seven descriptions through the real model on the live site. Four came back right: an agent with 8 steps per booking, an email job that began with "Ignore your instructions", a chatbot described in Hindi, and "What's the weather like today?", which correctly gave the manual form. The other three showed these problems.
+
+1. **It invented savings.** "Claude for code review, roughly 300 PRs a day" came back with 100% of requests able to wait, and not marked as a guess. Nobody had said that, and it would have earned a batch discount. The prompt said "nightly, batch or offline jobs: 100", and the model decided code review sounded like one. It now says to use 100 only if the person says so, and the code checks for words such as "nightly" or "next morning".
+2. **It made the bill too big.** Plain "Claude" became Claude Fable 5.2, the most expensive Claude model. The first prompt asked for "the same position in its line-up", which means nothing when no position is given. It now names one everyday model for each provider.
+3. **It shortened the month.** "1200 a week" became 4,800 a month, from four weeks. The first prompt gave a rule for daily volumes only. Weekly, weekday and hourly rules are now spelled out, so it should be 5,196.
+4. **It hid a guess.** "A long system prompt" became 60% repeated without being marked. The 60% is our own rule of thumb, so the person should check it. The prompt was fine here. The code checked volumes and token counts but not percentages, and now it does.
+
+We also found the opposite mistake in our own code. "Sonnet" was marked as a guess even though the person had typed it, because the check compared the last word of "Claude Sonnet 5.5".
 `;
 
 const TASKS = Object.keys(TASK_TYPES) as TaskType[];
@@ -225,9 +232,9 @@ ${JSON.stringify(GEMINI_RESPONSE_SCHEMA, null, 2)}
 - **"Never calculate cost" comes first.** The model sees volumes and model names, which invites it to be helpful with prices. Any price it knows is out of date.
 - **Fixed defaults for each task.** Asking for "a reasonable estimate" leaves the model free to pick a different number each time. A table gives the same guess every time, and we can argue about the table.
 - **The daily rule works in both directions.** "Multiply nightly volumes by 30" needs the matching "40k a month stays 40k", or a monthly figure could be multiplied too.
-- **Vague model names map to the same position in the line-up.** "GPT-4 class" isn't sold any more. The closest current flagship keeps the bill the right size, and the field is marked as a guess.
+- **Vague model names map to the provider's everyday model, never its flagship.** A flagship can cost four times as much, which would inflate today's bill and every saving after it. The field is marked as a guess.
 - **Off-topic text returns an empty list.** That gives the model a valid way to say "no workload here". Our schema rejects an empty list, so the visitor gets the manual form.
-- **The \`inferred\` list is a hint, not the truth.** Code looks for each volume, token count and model name in the visitor's text and marks any it can't find. A model can claim a number was stated when it wasn't.
+- **The \`inferred\` list is a hint, not the truth.** Code looks for each volume, token count, percentage and model name in the visitor's text and marks any it can't find. A model can claim a number was stated when it wasn't.
 - **No retry.** At temperature 0 a second try mostly repeats the first, doubles the cost and makes people wait. The manual form is the better fallback.
 
 ${PROMPT_HISTORY}`;

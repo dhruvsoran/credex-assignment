@@ -28,7 +28,7 @@ flowchart TD
 
 1. The visitor writes a description, up to 1,500 characters. `/api/intake` checks the rate limit, then sets aside the worst-case cost of the call from today's budget.
 2. Gemini returns JSON. `parseIntake` checks it against a zod schema: known model ids, sane ranges, at most 8 lines. Anything else is thrown away and the visitor gets the manual form with a message saying why.
-3. The model says which fields it guessed, and we don't rely on that. Code looks for each volume, token count and model name in the visitor's own text, and marks any it can't find as a guess.
+3. The model says which fields it guessed, and we don't rely on that. Code looks for each volume, token count, percentage and model name in the visitor's own text, and marks any it can't find as a guess.
 4. The visitor checks and edits the fields. Nothing is calculated before this.
 5. `/api/reports` validates the lines again and runs the engine on the server. Totals from a browser are never accepted.
 6. Workload names are removed, then the result is stored as JSON with its price version. The report page and preview image both read that row.

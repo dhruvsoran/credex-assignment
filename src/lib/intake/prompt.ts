@@ -15,13 +15,15 @@ LINES
 
 MODEL
 - modelId must be one of the ids below.
-- If they name an older, newer or vague model ("GPT-4 class", "Claude", "a small Llama"), pick the closest current model from the same provider and the same position in its line-up, and list modelId in inferred.
+- If they name only a provider ("Claude", "GPT", "Gemini") or an older model ("GPT-4 class"), use that provider's everyday model: gpt-6.2-sol, claude-sonnet-5.5, gemini-3.8-flash, mistral-large-4-0 or deepseek-flash. Never assume the flagship. List modelId in inferred.
+- If they say mini, nano, lite or small, use the provider's smallest model. For Llama or another open-weight model, use groq-gpt-oss-120b, or groq-gpt-oss-20b if they say small. List modelId in inferred.
 - If they mention no model for a job, reuse the model from another line. If none is mentioned anywhere, use gpt-6.2-sol. Either way, list modelId in inferred.
 ${modelList}
 
 VOLUME
 - requestsPerMonth counts API calls per month. Use 30 days per month. "Nightly job on 200k tickets" is 200000 x 30 = 6000000.
-- Only multiply by 30 when the text says the volume repeats daily or nightly. "40k chats a month" stays 40000.
+- Only multiply when the text says how often the volume repeats: daily or nightly x 30, weekdays x 22, weekly x 4.33, hourly x 720. "1,200 a week" is 1200 x 4.33 = 5196. "40k chats a month" stays 40000.
+- If each item takes several calls or steps, multiply by that number as well.
 - One chat usually means several API calls. If they give chats or conversations and no turn count, keep their number as it is and list requestsPerMonth in inferred.
 
 TOKENS (per request)
@@ -34,7 +36,7 @@ OTHER FIELDS
 - taskType: chat, classification (also tagging, extraction, routing), summarisation, code, rag (answers from documents), agentic (tools, several steps).
 - quality: "frontier" only if they say quality can't drop. "cheapest" if they want the cheapest or the job is simple tagging. Otherwise "good_enough".
 - repeatedPrefixPct (0-100): share of each prompt that is identical every time. Long system prompt: 60. Some shared instructions: 30. Unknown: 0.
-- deferrablePct (0-100): share of requests that can wait 24 hours. Nightly, batch or offline jobs: 100. Live user-facing traffic: 0.
+- deferrablePct (0-100): share of requests that can wait 24 hours. Use 100 only if they say the work is nightly, batch, offline or not needed until later. A job sounding like it could wait is not enough. Otherwise 0.
 
 inferred: every field whose value the person did not state directly. When unsure, include it.`;
 
