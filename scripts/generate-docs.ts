@@ -21,12 +21,10 @@ const cacheText = (r: Rates) =>
     ? "no cached price published"
     : `write ${usd(r.cacheWrite)} / read ${usd(r.cachedInput)} per 1M tokens`;
 
-const OPENAI_LONG_URL = "https://agentping.io/llm-api-pricing/openai";
-
 const PROVIDER_NOTES: Record<ProviderId, string[]> = {
   openai: [
     "Cache write is the 30-minute price. The page also lists a 12-hour write at double that, which we don't use.",
-    "Prompts over 272,000 tokens are costed at 2x input and 1.5x output. The official page has a long-context switch whose values we couldn't read, so this rule is second-hand.",
+    "Prompts over 272,000 tokens are charged at the long-context rates on the same page, which are 2x input and 1.5x output. They apply to the whole request, cached input included.",
     "1,024-token minimum for caching: our assumption, based on OpenAI's long-standing rule. Not re-checked.",
   ],
   anthropic: [
@@ -36,16 +34,18 @@ const PROVIDER_NOTES: Record<ProviderId, string[]> = {
     "4,096-token minimum for caching: our cautious assumption. The real minimum differs by model and can be lower.",
   ],
   google: [
-    "Gemini 4 Carbon and Neon are second-hand. The only official copy we could open predated Gemini 4, so these come from sites quoting Google's page: https://hourtick.com/ai-work-costs/gemini-api-pricing and https://www.maximem.ai/blog/gemini-api-pricing-2026 (Carbon), https://www.datacamp.com/blog/gemini-4-neon and https://aiprices.app/models/gemini-4-neon/ (Neon).",
-    "Cache writes on Gemini 4 models start costing 1.25x input on 2027-01-12. Also second-hand: https://ustechautomations.com/resources/blog/gemini-4-neon-prompt-caching-january-12-write-fee",
+    "All four Gemini prices are from Google Cloud's pricing page. Google's Gemini API page still served an older copy without them when we checked.",
+    "Gemini 4 Carbon's introductory price ($2 in, $10 out) ended on 2026-11-30, so only today's price is used.",
+    "Cache writes on Gemini 4 Neon start costing 1.25x input ($3.75) on 2027-01-12, according to Google Cloud. Google Cloud shows no such fee for Carbon. We apply it to Carbon too, because sites quoting the Gemini API page say it covers all Gemini 4 models: https://bearly.ai/guides/gemini-api-pricing",
     "Gemini 3.8 Flash doubles in price on 2027-01-01. Anyone moving to it is costed at the later price.",
     "Explicit caches also cost $1 per 1M tokens per hour to store. We assume implicit caching, which has no storage fee.",
     "4,096-token minimum and 5-minute lifetime for caching: our assumptions.",
   ],
   mistral: [
     "Batch prices were read from the same page with its Batch switch on. Every rate halves, cached input included.",
-    "Cache blocks are 64 tokens, which sets the minimum: https://docs.mistral.ai/inference/conversations/advanced/prompt-caching — checked 2026-12-15. No cache lifetime is published, so we assume 5 minutes.",
+    "Cache blocks are 64 tokens, which sets the minimum: https://docs.mistral.ai/inference/conversations/advanced/prompt-caching — checked 2026-12-15, not re-checked. No cache lifetime is published, so we assume 5 minutes.",
     "The page lists no cached price for Mistral Small 4 or Ministral 3, so they get no caching credit.",
+    "Mistral 5 Nano ($0.105 in, $0.30 out) and Mistral 5 Flash ($0.21 in, $0.60 out) appeared on the page by 2026-12-18. They aren't in the catalogue yet: we found no public quality score for them, and a model without one is never recommended.",
   ],
   deepseek: [
     `Published rates are off-peak and peak. Flash: ${usd(DEEPSEEK_OFF_PEAK.flash.input)} in / ${usd(DEEPSEEK_OFF_PEAK.flash.output)} out / ${usd(DEEPSEEK_OFF_PEAK.flash.cachedInput!)} cached off-peak, and double that at peak. V4 Pro: ${usd(DEEPSEEK_OFF_PEAK.pro.input)} / ${usd(DEEPSEEK_OFF_PEAK.pro.output)} / ${usd(DEEPSEEK_OFF_PEAK.pro.cachedInput!)} off-peak, and double that at peak.`,
@@ -55,7 +55,7 @@ const PROVIDER_NOTES: Record<ProviderId, string[]> = {
     "1,024-token minimum and 60-minute lifetime for caching: our assumptions.",
   ],
   groq: [
-    "Cached input is 50% off on the two gpt-oss models only, lasts 2 hours and doesn't stack with batch: https://console.groq.com/docs/prompt-caching — checked 2026-12-15.",
+    "Cached input is 50% off on the two gpt-oss models only, lasts 2 hours and doesn't stack with batch: https://console.groq.com/docs/prompt-caching — checked 2026-12-15, not re-checked.",
     "Batch is 50% off all tokens, according to the same page.",
     "Groq's Llama models now say \"contact sales\" instead of a price, so we list its three priced open-weight models.",
     "Groq describes Qwen3.8 27B as a preview model, not for production use.",
@@ -76,7 +76,7 @@ export function pricingDoc(): string {
       }
       if (m.longContext) {
         const long = m.longContext.price.standard;
-        out.push(`  - Prompts over ${m.longContext.aboveTokens.toLocaleString("en-US")} tokens: input ${usd(long.input)} / output ${usd(long.output)} per 1M tokens — ${m.provider === "openai" ? `${OPENAI_LONG_URL} — checked ${m.source.checked} (second-hand, see below)` : cite(m)}`);
+        out.push(`  - Prompts over ${m.longContext.aboveTokens.toLocaleString("en-US")} tokens: input ${usd(long.input)} / output ${usd(long.output)} per 1M tokens — ${cite(m)}`);
       }
       if (m.upcoming) {
         const next = m.upcoming.price.standard;
@@ -93,7 +93,7 @@ Every price the engine uses. All are list prices in US dollars, standard tier, g
 
 This file is generated from \`src/lib/catalog/pricing.ts\` by \`npm run docs:gen\`, and a test fails if the two differ.
 
-"Checked" is the day the figure was read. Mistral's pages and Groq's caching page were read live. OpenAI, DeepSeek and Groq's price list were read as stored copies less than a day old. Anthropic and Google Cloud were read as stored copies that showed no date. "Second-hand" means the official page couldn't be opened and the figure comes from sites quoting it.
+"Checked" is the day the figure was last compared with its page. On 2026-12-18 Mistral's page was read live. OpenAI, Anthropic, DeepSeek, Groq and Google Cloud were read as stored copies less than a day old, or with no date shown. Earlier checks are noted where they still apply. "Second-hand" means the official page couldn't be opened and the figure comes from sites quoting it.
 
 ${sections.join("\n\n")}
 

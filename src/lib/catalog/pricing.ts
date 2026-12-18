@@ -1,7 +1,7 @@
 import type { LlmModel, PriceSet, ProviderId, Rates } from "./types";
 
 /** Bump whenever a price changes. Saved reports store the version they were computed with. */
-export const PRICING_VERSION = "2026-12-15";
+export const PRICING_VERSION = "2026-12-18";
 
 const rates = (input: number, output: number, cachedInput: number | null, cacheWrite = input): Rates => ({
   input,
@@ -43,13 +43,12 @@ export const DEEPSEEK_OFF_PEAK = {
 
 const OPENAI_URL = "https://developers.openai.com/api/docs/pricing";
 const ANTHROPIC_URL = "https://platform.claude.com/docs/en/about-claude/pricing";
-const GEMINI_URL = "https://ai.google.dev/gemini-api/docs/pricing";
 const GOOGLE_CLOUD_URL = "https://cloud.google.com/model-garden/pricing";
 const MISTRAL_URL = "https://docs.mistral.ai/inference/pricing";
 const DEEPSEEK_URL = "https://api-docs.deepseek.com/quick_start/pricing";
 const GROQ_URL = "https://console.groq.com/docs/models";
 
-const CHECKED = "2026-12-15";
+const CHECKED = "2026-12-18";
 const official = (url: string, detail?: string): LlmModel["source"] => ({
   url,
   checked: CHECKED,
@@ -145,13 +144,10 @@ export const MODELS: readonly LlmModel[] = [
     upcoming: gemini4Upcoming(4, 20, 0.2),
     deferredKind: "batch",
     cache: { minPrefixTokens: 4096, ttlMinutes: 5 },
-    source: {
-      url: GEMINI_URL,
-      checked: CHECKED,
-      confidence: "secondary",
-      detail:
-        "Read from sites quoting Google's page (hourtick.com, maximem.ai); the official copy available to us predated Gemini 4.",
-    },
+    source: official(
+      GOOGLE_CLOUD_URL,
+      "Google Cloud lists no cache-write fee for Carbon. The fee from 12 January comes from sites quoting the Gemini API page.",
+    ),
   },
   {
     id: "gemini-4-neon",
@@ -163,13 +159,7 @@ export const MODELS: readonly LlmModel[] = [
     upcoming: gemini4Upcoming(3, 15, 0.15),
     deferredKind: "batch",
     cache: { minPrefixTokens: 4096, ttlMinutes: 5 },
-    source: {
-      url: GEMINI_URL,
-      checked: CHECKED,
-      confidence: "secondary",
-      detail:
-        "Read from sites quoting Google's page (datacamp.com, aiprices.app); the official copy available to us predated Gemini 4.",
-    },
+    source: official(GOOGLE_CLOUD_URL),
   },
   {
     id: "gemini-3.8-flash",
