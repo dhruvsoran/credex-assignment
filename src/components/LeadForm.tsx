@@ -44,7 +44,7 @@ export function LeadForm({ reportId, kind }: { reportId: string; kind: LeadKind 
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...fields, reportId, kind }),
       });
-      const body = (await reply.json()) as { error?: string; emailed?: boolean; duplicate?: boolean };
+      const body = (await reply.json()) as { error?: string; emailed?: boolean; duplicate?: boolean; emailOff?: boolean };
       if (!reply.ok) {
         setError(ERRORS[body.error ?? ""] ?? "We couldn't save that. Try again in a minute.");
         setState("idle");
@@ -53,7 +53,7 @@ export function LeadForm({ reportId, kind }: { reportId: string; kind: LeadKind 
       setDone(
         body.duplicate
           ? "You've already signed up with this address, so there's nothing more to do."
-          : `${DONE[kind]} ${body.emailed ? "We've sent you a link to the report." : "We couldn't send the email, so copy the link at the top of this page."}`,
+          : `${DONE[kind]} ${body.emailed ? "We've sent you a link to the report." : body.emailOff ? "Email isn't switched on in this demo, so copy the link at the top of this page." : "We couldn't send the email, so copy the link at the top of this page."}`,
       );
       setState("done");
     } catch {

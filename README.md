@@ -38,7 +38,7 @@ Copy `.env.example` to `.env.local`.
 | `DATABASE_URL` (or `POSTGRES_URL`) | Saving reports and leads (any Postgres, such as Neon) | Locally, a temporary database. In production, reports show without a link and the AI stays off. |
 | `GEMINI_API_KEY` | Reading plain-English descriptions | Manual form only |
 | `LLM_DAILY_CAP_USD` | Daily limit on AI spend, 2 by default | Values above 5 are treated as 5 |
-| `RESEND_API_KEY`, `EMAIL_FROM` | Sending the report by email | Leads are saved, no email is sent, and the page says so |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Sending the report by email | Leads are saved, no email is sent, and the page says email is off |
 | `IP_HASH_SALT` | Hashing IP addresses for rate limits | The database address is used as the salt |
 | `NEXT_PUBLIC_SITE_URL` | Share links and emails | On Vercel, the production address |
 | `AI_INTAKE` | Set to `off` to switch the AI off | On |
@@ -82,6 +82,7 @@ Prices were checked on 2026-12-15 and are listed in [PRICING_SOURCES.md](PRICING
 
 ## Known gaps
 
+- **Email is built but switched off on the live site.** The code sends the report through [Resend](https://resend.com) once `RESEND_API_KEY` and `EMAIL_FROM` are set. They aren't set yet, so signups are saved and the page tells the visitor that email is off. On Resend's free plan without your own domain, emails can only go to the account owner's address, so a public demo needs a verified domain first.
 - Price alerts collect signups, but nothing sends the alerts yet.
 - There is no analytics yet. METRICS.md lists what to add first.
 - A report keeps the prices from the day it was made. It doesn't update itself.

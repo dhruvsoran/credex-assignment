@@ -24,6 +24,9 @@ export function reportEmail(result: ReportResult, url: string, kind: LeadInput["
 }
 
 /** Returns false instead of throwing. A failed email must not lose the signup. */
+/** True when the keys needed to send email are set. */
+export const emailIsOn = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+
 export async function sendEmail(
   to: string,
   email: ReturnType<typeof reportEmail>,

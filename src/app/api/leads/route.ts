@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/server/db";
-import { reportEmail, sendEmail } from "@/lib/server/email";
+import { emailIsOn, reportEmail, sendEmail } from "@/lib/server/email";
 import { allow, clientKey, RATE_RULES } from "@/lib/server/limits";
 import { getReport, saveLead } from "@/lib/server/reports";
 import { siteUrl } from "@/lib/site";
@@ -23,6 +23,7 @@ export async function POST(request: Request) {
 
     const isNew = await saveLead(db, lead);
     if (!isNew) return NextResponse.json({ emailed: false, duplicate: true });
+    if (!emailIsOn()) return NextResponse.json({ emailed: false, emailOff: true });
     const emailed = await sendEmail(
       lead.email,
       reportEmail(report, `${siteUrl()}/r/${lead.reportId}`, lead.kind),

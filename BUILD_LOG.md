@@ -23,12 +23,12 @@ TODO: write each entry on the day itself, then delete this line.
 **Stuck on:** The conversation notes. I have the gist of what the co-founder said, but not his exact words or which parts of the tool he doubted.
 **Tomorrow:** Get direct quotes from him, hold the next conversation, check every price against its official page, and set up email.
 
-## Day 4 — YYYY-MM-DD
-**Hours worked:** TODO
-**Shipped today:** TODO
-**Learned:** TODO
-**Stuck on:** TODO
-**Tomorrow:** TODO
+## Day 4 — 2026-12-18
+**Hours worked:** 1
+**Shipped today:** Checked every price against its official page, with Claude. None had changed. Gemini 4 Carbon and Neon are now confirmed on Google Cloud's own pricing page instead of second-hand sites, and so is OpenAI's long-prompt rule. Mistral has two new models, which we left out because they have no public quality score yet. Email is built but switched off, so the site now says that plainly instead of showing an error, and the README explains it.
+**Learned:** How Resend works: an API key, a "from" address, and a verified domain before you can email anyone other than yourself. Arjun, the co-founder I talked to, said the product is good and would help in his work.
+**Stuck on:** The Resend settings. Without my own domain the free plan only sends to my own address, so I decided to leave email off for now rather than ship a half-working feature.
+**Tomorrow:** The third conversation, exact quotes from the first two, and one change to the app based on what they said.
 
 ## Day 5 — YYYY-MM-DD
 **Hours worked:** TODO
