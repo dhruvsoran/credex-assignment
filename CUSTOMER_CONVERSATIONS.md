@@ -1,6 +1,6 @@
 # Customer conversations
 
-Two conversations so far, both with people in India who use LLM APIs. I didn't write down their exact words during either one, so there are no direct quotes below. What's here is what they told me, in my own words. I didn't manage a third conversation before submitting, so there are two here, not three.
+Three conversations, all with people in India. I didn't write down their exact words during any of them, so there are no direct quotes below. What's here is what they told me, in my own words.
 
 ## Conversation 1
 
@@ -37,3 +37,21 @@ Two conversations so far, both with people in India who use LLM APIs. I didn't w
 **Most surprising thing:** He already splits work across models by hand. That is the routing lever the tool recommends, so for him the useful part may be checking his choices rather than finding new ones.
 
 **What it changed in the product:** He gave his spend in rupees, not dollars. Reports now show rupee amounts next to dollar savings (₹95 to the dollar, from Wise's mid-market rate on 2026-12-19).
+
+## Conversation 3
+
+- **Name or initials:** H.B.
+- **Role:** Not recorded
+- **Company stage:** Not recorded
+- **Approximate monthly LLM spend:** Not asked
+- **Date:** 2026-12-19
+
+**What he said (my notes, not his exact words)**
+
+- He used the live tool himself before giving feedback.
+- He said it is good for the kind of work Credex does.
+- He suggested several ways to improve the interface.
+
+**Most surprising thing:** His feedback was about how the tool looks and feels, not about the numbers. The first two people talked about which models they use and what they pay. He went straight to how the tool is laid out, so the interface may matter as much as the maths to someone trying it for the first time.
+
+**What it changed in the product:** Nothing yet. I didn't write down his interface suggestions in enough detail to build them before submitting. They are the first thing to follow up on.

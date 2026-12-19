@@ -64,10 +64,10 @@ One time it was wrong and we caught it: the intake prompt it wrote assumed code 
 
 ## 5. Self-rating
 
-- **Discipline: 6.** I committed on five separate days and kept a log, but most days were about an hour, and I left the conversations too late to get exact quotes or a third person.
+- **Discipline: 6.** I committed on five separate days and kept a log, but most days were about an hour, and I left the conversations too late and didn't write down exact quotes.
 - **Code quality: 7.** The cost engine is plain, typed and covered by 54 tests, and CI runs lint, types, tests and a build on every push. Claude wrote most of it, so the score is for what I checked and kept, not what I typed.
 - **Design sense: 7.** The site scores 100 on every Lighthouse category on mobile, and the report leads with one number before the detail. It still looks like one careful layout rather than something I would call distinctive.
 - **Problem-solving: 7.** The database bug and the four intake bugs were found on the live site, not guessed at, and each fix has a test. I needed help to see that the database problem was two problems, a missing redeploy and missing tables.
-- **Product thinking: 6.** Showing rupees came from noticing how Arjun described his own spend, and turning email off instead of shipping a half-working feature was the right call. But two conversations without exact quotes is thin evidence, and I would want more users before trusting the GTM plan.
+- **Product thinking: 6.** Showing rupees came from noticing how Arjun described his own spend, and turning email off instead of shipping a half-working feature was the right call. But three conversations without exact quotes is thin evidence, and I would want more users before trusting the GTM plan.
 
-The weakest part of this submission is the customer research, and the next thing I would fix is getting three real conversations with notes taken during the call.
+The weakest part of this submission is the customer research, and the next thing I would fix is taking notes during each call, so I have people's exact words.

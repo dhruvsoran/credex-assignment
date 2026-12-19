@@ -29,10 +29,10 @@
 **Tomorrow:** The third conversation, exact quotes from the first two, and one change to the app based on what they said.
 
 ## Day 5 — 2026-12-19
-**Hours worked:** FILL IN
-**Shipped today:** Reports now show rupees next to the dollar savings, at ₹95 to the dollar from Wise's mid-market rate today, with a test. Both people I talked to are in India, and Arjun gave his spend in rupees. Ran Lighthouse (PageSpeed Insights, mobile) on the live site: 100 for performance, accessibility, best practices and SEO. Wrote the retro and the notes from the two conversations, with Claude.
+**Hours worked:** 1
+**Shipped today:** Reports now show rupees next to the dollar savings, at ₹95 to the dollar from Wise's mid-market rate today, with a test. Both people I talked to are in India, and Arjun gave his spend in rupees. Ran Lighthouse (PageSpeed Insights, mobile) on the live site: 100 for performance, accessibility, best practices and SEO. Got feedback from a third person, H.B., who used the tool and suggested ways to improve the interface. Wrote the retro and the notes from all three conversations, with Claude.
 **Learned:** Arjun's spend of ₹10,000 a month is about $105, a figure that means less to him than the rupee amount, so the report shows both.
-**Stuck on:** There is no third conversation yet, and I didn't write down exact words in the first two, so the notes say that instead of giving quotes.
+**Stuck on:** I didn't write down exact words in any of the three conversations, so the notes say that instead of giving quotes. H.B.'s interface suggestions aren't built yet.
 **Tomorrow:** Submitting today, on day 5.
 
 ## Day 6 — not used
