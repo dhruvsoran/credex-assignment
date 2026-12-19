@@ -110,6 +110,7 @@ export default function MethodPage() {
             <li>Cache hits depend on your traffic and how long each provider keeps a cache, and never exceed 95%.</li>
             <li>Batch traffic gets a 30% cache hit rate, because batch jobs run in parallel.</li>
             <li>We don&apos;t suggest a new model unless it saves at least $20 a month and 10% of that workload.</li>
+            <li>Rupee amounts use ₹95 to the dollar, rounded from Wise&apos;s mid-market rate on 19 December 2026. Providers bill in dollars, so treat them as a guide.</li>
             <li>Meterline&apos;s 20% discount is shown separately and never counted in your savings.</li>
           </ul>
         </div>

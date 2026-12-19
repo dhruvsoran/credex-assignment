@@ -98,6 +98,7 @@ This file is generated from \`src/lib/catalog/pricing.ts\` by \`npm run docs:gen
 ${sections.join("\n\n")}
 
 ## Meterline
+- Rupee amounts in reports use ₹95 per US dollar, rounded from Wise's mid-market rate of ₹94.85 — https://wise.com/in/currency-converter/usd-to-inr-rate — checked 2026-12-19. Every price stays in dollars; rupees are shown beside them as a guide.
 - Committed capacity: flat 20% off list price, as given in the assignment brief. It is shown separately and never counted in the savings.
 `;
 }

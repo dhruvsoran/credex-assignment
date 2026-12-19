@@ -13,6 +13,19 @@ export function usd(value: number): string {
   });
 }
 
+/**
+ * Rupees per US dollar, rounded. Wise's mid-market rate was 94.85 on 2026-12-19. Prices are set in
+ * dollars, so rupee amounts are only a guide and are always shown beside the dollar figure.
+ */
+export const INR_PER_USD = 95;
+export const INR_RATE_DATE = "2026-12-19";
+
+/** "₹1,97,600": rounded to the nearest hundred, grouped the Indian way. */
+export function inr(valueUsd: number): string {
+  const rupees = Math.round((valueUsd * INR_PER_USD) / 100) * 100;
+  return `₹${rupees.toLocaleString("en-IN")}`;
+}
+
 /** Per-token list prices need more precision than totals. */
 export const price = (value: number) =>
   `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`;

@@ -1,7 +1,7 @@
 import { getModel, findModel, priceForAdopters, priceToday } from "@/lib/catalog/pricing";
 import { TIER_LABELS } from "@/lib/catalog/tiers";
 import type { LineResult, ReportResult } from "@/lib/engine/types";
-import { count, lineTitle, modelName, price, usd } from "@/lib/format";
+import { count, inr, lineTitle, modelName, price, usd } from "@/lib/format";
 import { LeverChart } from "./LeverChart";
 import { Meter } from "./Meter";
 
@@ -90,12 +90,12 @@ function headline(result: ReportResult) {
 
 function summary(result: ReportResult) {
   if (result.verdict !== "lean") {
-    return `That is ${Math.round(result.savingsPct)}% off a ${usd(result.currentMonthly)} monthly bill. It comes from changes we can back with public prices and scores, so test the new model on your own examples before you switch.`;
+    return `That is ${Math.round(result.savingsPct)}% off a ${usd(result.currentMonthly)} monthly bill, or about ${inr(result.monthlySavings)} a month. It comes from changes we can back with public prices and scores, so test the new model on your own examples before you switch.`;
   }
   if (result.monthlySavings < 0.5) {
     return "We looked for a cheaper model, routing, caching and batch, and found nothing worth changing.";
   }
-  return `The most we found is ${usd(result.monthlySavings)} a month. Testing the change would likely cost you more than that, so we'd leave it.`;
+  return `The most we found is ${usd(result.monthlySavings)} a month (about ${inr(result.monthlySavings)}). Testing the change would likely cost you more than that, so we'd leave it.`;
 }
 
 interface Props {
@@ -120,8 +120,8 @@ export function Results({ result, headingLevel: Heading = "h1", share }: Props) 
           caption={
             result.monthlySavings >= 0.5 ? (
               <>
-                {usd(result.monthlySavings)} less each month, {usd(result.annualSavings)} over a year, at prices checked{" "}
-                {result.pricingVersion}.
+                {usd(result.monthlySavings)} less each month, {usd(result.annualSavings)} over a year (about{" "}
+                {inr(result.annualSavings)}), at prices checked {result.pricingVersion}.
               </>
             ) : (
               <>At prices checked {result.pricingVersion}.</>
