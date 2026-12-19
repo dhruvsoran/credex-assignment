@@ -4,10 +4,12 @@ Overspec tells engineers and founders what their LLM API bill should be. You des
 
 **Live site:** https://credex-assignment-one-sigma.vercel.app
 **Demo video:** TODO: video link
+**Lighthouse (mobile, PageSpeed Insights, 2026-12-19, live site):** Performance 100, Accessibility 100, Best Practices 100, SEO 100
 
 ![Home page with the plain-English box](docs/screenshots/home.png)
 ![Extracted fields, with guesses marked for checking](docs/screenshots/intake-review.png)
-![A report with savings split by lever](docs/screenshots/report.png)
+![A report with savings split by lever, in dollars and rupees](docs/screenshots/report.png)
+![The recommendation for one workload, with the other options and their trade-offs](docs/screenshots/report-detail.png)
 ![The link preview image](docs/screenshots/link-preview.png)
 
 ## Quick start
