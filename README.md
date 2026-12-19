@@ -3,7 +3,7 @@
 Overspec tells engineers and founders what their LLM API bill should be. You describe your workload in plain English, check the numbers it fills in, and get a breakdown: what you spend today, which cheaper models fit, and what routing, caching and batch pricing would save. It is a free lead-generation tool for Meterline, a fictional company that sells discounted LLM capacity.
 
 **Live site:** https://credex-assignment-one-sigma.vercel.app
-**Demo video:** TODO: video link
+**Demo video:** [docs/demo.mp4](https://github.com/dhruvsoran/credex-assignment/blob/main/docs/demo.mp4) (33 seconds, no sound, recorded from the live site)
 **Lighthouse (mobile, PageSpeed Insights, 2026-12-19, live site):** Performance 100, Accessibility 100, Best Practices 100, SEO 100
 
 ![Home page with the plain-English box](docs/screenshots/home.png)

@@ -1,6 +1,6 @@
 # Customer conversations
 
-Two conversations so far, both with people in India who use LLM APIs. I didn't write down their exact words during either one, so there are no direct quotes below. What's here is what they told me, in my own words. I haven't held the third conversation yet.
+Two conversations so far, both with people in India who use LLM APIs. I didn't write down their exact words during either one, so there are no direct quotes below. What's here is what they told me, in my own words. I didn't manage a third conversation before submitting, so there are two here, not three.
 
 ## Conversation 1
 
@@ -37,7 +37,3 @@ Two conversations so far, both with people in India who use LLM APIs. I didn't w
 **Most surprising thing:** He already splits work across models by hand. That is the routing lever the tool recommends, so for him the useful part may be checking his choices rather than finding new ones.
 
 **What it changed in the product:** He gave his spend in rupees, not dollars. Reports now show rupee amounts next to dollar savings (₹95 to the dollar, from Wise's mid-market rate on 2026-12-19).
-
-## Conversation 3
-
-Not held yet.
