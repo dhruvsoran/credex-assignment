@@ -1,7 +1,5 @@
 # Build log
 
-TODO: write each entry on the day itself, then delete this line.
-
 ## Day 1 — 2026-12-15
 **Hours worked:** 1
 **Shipped today:** The first full version of Overspec, generated with Claude from the brief: cost engine, plain-English intake with a manual fallback, report page, share links with preview images, lead form, 48 tests and CI. Pushed to GitHub with green checks. Drafts of the engineering and business documents are in too.
@@ -30,16 +28,12 @@ TODO: write each entry on the day itself, then delete this line.
 **Stuck on:** The Resend settings. Without my own domain the free plan only sends to my own address, so I decided to leave email off for now rather than ship a half-working feature.
 **Tomorrow:** The third conversation, exact quotes from the first two, and one change to the app based on what they said.
 
-## Day 5 — YYYY-MM-DD
-**Hours worked:** TODO
-**Shipped today:** TODO
-**Learned:** TODO
-**Stuck on:** TODO
-**Tomorrow:** TODO
+## Day 5 — 2026-12-19
+**Hours worked:** FILL IN
+**Shipped today:** Reports now show rupees next to the dollar savings, at ₹95 to the dollar from Wise's mid-market rate today, with a test. Both people I talked to are in India, and Arjun gave his spend in rupees. Ran Lighthouse (PageSpeed Insights, mobile) on the live site: 100 for performance, accessibility, best practices and SEO. Wrote the retro and the notes from the two conversations, with Claude.
+**Learned:** Arjun's spend of ₹10,000 a month is about $105, a figure that means less to him than the rupee amount, so the report shows both.
+**Stuck on:** There is no third conversation yet, and I didn't write down exact words in the first two, so the notes say that instead of giving quotes.
+**Tomorrow:** Submitting today, on day 5.
 
-## Day 6 — YYYY-MM-DD
-**Hours worked:** TODO
-**Shipped today:** TODO
-**Learned:** TODO
-**Stuck on:** TODO
-**Tomorrow:** TODO
+## Day 6 — not used
+Submitted on day 5 (2026-12-19), so there is no day 6 entry.
