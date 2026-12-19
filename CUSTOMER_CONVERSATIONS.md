@@ -33,6 +33,7 @@ Three conversations, all with people in India. I didn't write down their exact w
 - He uses AI a lot in his work.
 - He uses different LLMs for different jobs, open-source models included.
 - After trying the live site, he said it is a good product and would help in his work.
+- He was very happy using it, and is a heavy user of AI tools in general.
 
 **Most surprising thing:** He already splits work across models by hand. That is the routing lever the tool recommends, so for him the useful part may be checking his choices rather than finding new ones.
 
@@ -54,4 +55,4 @@ Three conversations, all with people in India. I didn't write down their exact w
 
 **Most surprising thing:** His feedback was about how the tool looks and feels, not about the numbers. The first two people talked about which models they use and what they pay. He went straight to how the tool is laid out, so the interface may matter as much as the maths to someone trying it for the first time.
 
-**What it changed in the product:** Nothing yet. I didn't write down his interface suggestions in enough detail to build them before submitting. They are the first thing to follow up on.
+**What it changed in the product:** Nothing yet. I didn't write down his interface suggestions in enough detail to build them before submitting. They are the first thing to follow up on, and I'll ask him to send them in writing.
