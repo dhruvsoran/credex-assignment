@@ -90,7 +90,7 @@ function headline(result: ReportResult) {
 
 function summary(result: ReportResult) {
   if (result.verdict !== "lean") {
-    return `That is ${Math.round(result.savingsPct)}% off a ${usd(result.currentMonthly)} monthly bill, or about ${inr(result.monthlySavings)} a month. It comes from changes we can back with public prices and scores, so test the new model on your own examples before you switch.`;
+    return `That is ${usd(result.monthlySavings)} a month (about ${inr(result.monthlySavings)}), ${Math.round(result.savingsPct)}% off a ${usd(result.currentMonthly)} monthly bill. It comes from changes we can back with public prices and scores, so test the new model on your own examples before you switch.`;
   }
   if (result.monthlySavings < 0.5) {
     return "We looked for a cheaper model, routing, caching and batch, and found nothing worth changing.";
